@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/audio.hpp>
+#include <opxy/hardware/AudioFormat.hpp>
 
 namespace breadboard {
 // Per-voice state only. Controls are smoothed here rather than in the shared

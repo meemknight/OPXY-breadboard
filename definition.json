@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "breadboard",
   "name": "breadboard",
   "parameters": [
@@ -7,37 +7,115 @@
       "id": "wave_shape",
       "label": "W Shaper",
       "default": 0.25,
-      "mapping": {"kind": "linear", "minimum": 0, "maximum": 1},
-      "display": "percent"
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "octave",
       "label": "Octave",
       "default": 0.5,
-      "mapping": {"kind": "enum", "labels": ["-3", "-2", "-1", "0", "+1", "+2", "+3"]},
-      "display": "enum"
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "choice0",
+            "label": "-3"
+          },
+          {
+            "id": "choice1",
+            "label": "-2"
+          },
+          {
+            "id": "choice2",
+            "label": "-1"
+          },
+          {
+            "id": "choice3",
+            "label": "0"
+          },
+          {
+            "id": "choice4",
+            "label": "+1"
+          },
+          {
+            "id": "choice5",
+            "label": "+2"
+          },
+          {
+            "id": "choice6",
+            "label": "+3"
+          }
+        ]
+      },
+      "slot": 1,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "detune_rm",
       "label": "DetuneRM",
       "default": 0.5,
-      "mapping": {"kind": "linear", "minimum": -1, "maximum": 1},
-      "display": "bipolar"
+      "mapping": {
+        "kind": "linear",
+        "minimum": -1,
+        "maximum": 1
+      },
+      "slot": 2,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "sign": "always"
     },
     {
       "id": "digitalness",
       "label": "Digital",
       "default": 0.08,
-      "mapping": {"kind": "linear", "minimum": 0, "maximum": 1},
-      "display": "percent"
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
-    "Clean": {"wave_shape": 0.12, "octave": 0.5, "detune_rm": 0.5, "digitalness": 0.02},
-    "Chord": {"wave_shape": 0.48, "octave": 0.6666666666666666, "detune_rm": 0.2, "digitalness": 0.1},
-    "Fifth": {"wave_shape": 0.32, "octave": 0.5, "detune_rm": 0.1, "digitalness": 0.05},
-    "Ring": {"wave_shape": 0.65, "octave": 0.5, "detune_rm": 0.94, "digitalness": 0.18},
-    "Noise": {"wave_shape": 0.9, "octave": 0.16666666666666666, "detune_rm": 0.99, "digitalness": 0.86}
+    "Clean": {
+      "wave_shape": 0.12,
+      "octave": 0.5,
+      "detune_rm": 0.5,
+      "digitalness": 0.02
+    },
+    "Chord": {
+      "wave_shape": 0.48,
+      "octave": 0.6666666666666666,
+      "detune_rm": 0.2,
+      "digitalness": 0.1
+    },
+    "Fifth": {
+      "wave_shape": 0.32,
+      "octave": 0.5,
+      "detune_rm": 0.1,
+      "digitalness": 0.05
+    },
+    "Ring": {
+      "wave_shape": 0.65,
+      "octave": 0.5,
+      "detune_rm": 0.94,
+      "digitalness": 0.18
+    },
+    "Noise": {
+      "wave_shape": 0.9,
+      "octave": 0.16666666666666666,
+      "detune_rm": 0.99,
+      "digitalness": 0.86
+    }
   },
   "resources": {
     "voiceBytes": 64,
@@ -54,5 +132,38 @@
       "texts": 0,
       "palette": 1
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "wave_shape",
+        false,
+        []
+      ],
+      [
+        "octave",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6"
+        ]
+      ],
+      [
+        "detune_rm",
+        false,
+        []
+      ],
+      [
+        "digitalness",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

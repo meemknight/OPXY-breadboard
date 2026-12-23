@@ -7,7 +7,7 @@ permissions:
   contents: read
 env:
   # Breadboard targets SDK 1.3 on the stable OP-XY OS 1.2.1 profile.
-  OPEN_XY_REF: c10d61b529521eff48dfcc619cb0d793e602e2eb
+  OPEN_XY_REF: e7097bbcaa525cb4422cd9380c1b9857d55a7843
 jobs:
   machine:
     runs-on: ubuntu-latest
