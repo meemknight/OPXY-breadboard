@@ -1,5 +1,5 @@
 #include "core.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 // Set to 1 before compiling to preserve the first Breadboard
 // detune/ring implementation.  The default is the musical-ratio redesign.

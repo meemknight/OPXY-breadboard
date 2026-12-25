@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/draw.hpp>
+#include <opxy/ui/Drawing.hpp>
 
 namespace breadboard {
 // A retained PCB scene: board, signal trace, input module and output module,
