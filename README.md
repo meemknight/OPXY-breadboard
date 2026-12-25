@@ -15,19 +15,32 @@ port and contains no Teenage Engineering source, assets or firmware logic.
 
 ## Hardware CPU profiling
 
-Measured on an OP-XY running OS 1.2.1 with the SDK's
-`opxy-synth-c8-v1` workload: one whole voice at note 60, velocity 127,
-controls 0–3 at midpoint, 1,000 rendered blocks followed by release.
+On an OP-XY running OS 1.2.1, breadboard used **2.280%** of the audio block
+budget per voice with all four controls centered. The highest mean across
+the sweep was **3.552%**. The highest single block reached **9.769%**.
 
-| Run | Mean block budget |
-| --- | ---: |
-| 1 | 2.171% |
-| 2 | 2.170% |
-| 3 | 2.181% |
-| **Median** | **2.171%** |
+| Control setting | Mean per block | Highest single block |
+| --- | ---: | ---: |
+| All controls centered | 2.280% | 3.717% |
+| DetuneRM at −100, other controls at defaults | 3.552% | 9.578% |
+| DetuneRM at −75, other controls at defaults | 3.499% | **9.769%** |
+| Combined settings selected by the SDK | **3.552%** | 9.264% |
 
-Measured package: commit `d9b4b41`, firmware SHA-256
-`e279bff69e22d10570c972e60125127f0ec3a2b476632ed3c971e32e46c538f4`.
-This is a synthetic whole-voice measurement, not a maximum-polyphony or
-live-project utilization claim.
+The SDK identified the combined settings as W Shaper at 0%, Octave at +2,
+DetuneRM at −100 and Digital at 87.5%. The SDK reports DetuneRM as a knob position, so
+12.5% corresponds to −75 on the display. Both the highest mean and the
+peak exceeded Open-XY’s recommended 3.5% per voice.
 
+Three independent `opxy-synth-c8-sweep-v1` captures each covered the
+midpoint, 34 individual settings and the combined test. The table shows
+the median of the three means and the highest block across all three
+captures for each setting. Each test played MIDI note 60
+at velocity 127 for 1,000 blocks, followed by 500 release blocks. The
+percentages measure one voice against the 580,352-cycle audio block
+budget. They exclude graphics and do not predict total project CPU usage.
+
+[Full hardware report](CPU_PROFILE.md)
+
+Measured [breadboard b17f1b5](https://github.com/meemknight/OPXY-breadboard/commit/b17f1b57eaebf11e582f06c6aeefab9c8c40d4fb)
+with [Open-XY a77247ab](https://github.com/etcetc000/open-xy/commit/a77247ab0a5bfff934ecf32e180072799e126f76).
+Firmware SHA-256 `a1a1b1efdb6fd939e29f4e2f0baa350ae036b75cba28f3c8fd82ecbc9075f83f`.
